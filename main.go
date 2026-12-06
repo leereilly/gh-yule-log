@@ -2,6 +2,7 @@ package main
 
 import (
 	"flag"
+	"fmt"
 	"log"
 	"math/rand"
 	"os"
@@ -75,11 +76,14 @@ func buildGitTickerText(maxCommits int) (string, string, bool) {
 }
 
 func main() {
-	// Parse command-line flags.
-	contribs := flag.Bool("contribs", false, "Use GitHub contribution graph-style visualization")
-	flag.Parse()
-
-	rand.Seed(time.Now().UnixNano())
+	config, err := parseSettings(os.Args[1:], os.Stderr)
+	if err != nil {
+		if err == flag.ErrHelp {
+			return
+		}
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(2)
+	}
 
 	s, err := tcell.NewScreen()
 	if err != nil {
@@ -98,175 +102,77 @@ func main() {
 		return
 	}
 
-	size := width * height
-	buffer := make([]int, size+width+1)
-
-	var chars []rune
-	var styles []tcell.Style
-
-	if *contribs {
-		// GitHub contribution graph-style glyphs and colors.
-		// Use varied glyphs for different intensity levels (10 total to match original behavior)
-		chars = []rune{' ', '⬝', '⬝', '⯀', '⯀', '◼', '◼', '■', '■', '■'}
-		// GitHub green palette: empty, low (#9be9a8), medium (#40c463), high (#30a14e), very high (#216e39)
-		styles = []tcell.Style{
-			tcell.StyleDefault.Foreground(tcell.ColorBlack),                 // index 0 (not used by style selection)
-			tcell.StyleDefault.Foreground(tcell.NewRGBColor(155, 233, 168)), // #9be9a8 (low)
-			tcell.StyleDefault.Foreground(tcell.NewRGBColor(64, 196, 99)),   // #40c463 (medium)
-			tcell.StyleDefault.Foreground(tcell.NewRGBColor(48, 161, 78)),   // #30a14e (high)
-			tcell.StyleDefault.Foreground(tcell.NewRGBColor(33, 110, 57)),   // #216e39 (very high)
-		}
-	} else {
-		// Original fire-style glyphs and colors.
-		chars = []rune{' ', '.', ':', '^', '*', 'x', 's', 'S', '#', '$'}
-		// Colors: dark red -> bright yellow/white.
-		styles = []tcell.Style{
-			tcell.StyleDefault.Foreground(tcell.ColorBlack),
-			tcell.StyleDefault.Foreground(tcell.ColorMaroon),
-			tcell.StyleDefault.Foreground(tcell.ColorRed),
-			tcell.StyleDefault.Foreground(tcell.ColorDarkOrange),
-			tcell.StyleDefault.Foreground(tcell.ColorYellow).Bold(true),
-		}
-	}
-
+	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
+	flames := newFire(width, height, rng)
 	msgText, metaText, haveTicker := buildGitTickerText(20)
-	msgRow := height - 2
-	metaRow := height - 1
+	msgRunes, metaRunes := []rune(msgText), []rune(metaText)
 	tickerOffset := 0
-	frame := 0
 	events := make(chan tcell.Event, 10)
-	heatPower := 65
-	heatSources := width / 9
-	// clamp heat values to reasonable ranges.
-	const (
-		minHeat = 10
-		maxHeat = 85
-		minSources = 1
-	)
-
+	done := make(chan struct{})
+	defer close(done)
 	go func() {
 		for {
 			ev := s.PollEvent()
 			if ev == nil {
 				return
 			}
-			events <- ev
+			select {
+			case events <- ev:
+			case <-done:
+				return
+			}
 		}
 	}()
 
-	frameDelay := 30 * time.Millisecond
+	clock := time.NewTicker(config.delay())
+	defer clock.Stop()
+	render := func() {
+		flames.draw(s, config)
+		if haveTicker && config.ticker && height >= 2 {
+			for x := 0; x < width; x++ {
+				style := tcell.StyleDefault.Foreground(tcell.ColorWhite).Background(tcell.ColorBlack)
+				s.SetContent(x, height-2, msgRunes[(tickerOffset+x)%len(msgRunes)], nil, style)
+				s.SetContent(x, height-1, metaRunes[(tickerOffset+x)%len(metaRunes)], nil, style)
+			}
+		}
+		drawHUD(s, config)
+		s.Show()
+	}
+	flames.step(config)
+	render()
 
-loop:
 	for {
-		// Non-blocking input check.
 		select {
 		case ev := <-events:
 			switch ev := ev.(type) {
-			// Handle arrow key presses to adjust heat scaling.
 			case *tcell.EventKey:
-				switch ev.Key() {
-				case tcell.KeyUp:
-					heatPower += 5
-					if heatPower > maxHeat {
-						heatPower = maxHeat
-					}
-					heatSources++
-					if heatSources > width {
-						heatSources = width
-					}
-				case tcell.KeyDown:
-					heatPower -= 5
-					if heatPower < minHeat {
-						heatPower = minHeat
-					}
-					if heatSources > minSources {
-						heatSources--
-					}
-				default:
-					break loop // any other key exits
+				oldFPS := config.fps
+				quit, reset := config.handleKey(ev)
+				if quit {
+					return
+				}
+				if reset {
+					flames = newFire(width, height, rng)
+				}
+				if config.fps != oldFPS {
+					clock.Reset(config.delay())
 				}
 			case *tcell.EventResize:
 				width, height = s.Size()
 				if width <= 0 || height <= 0 {
-					break loop
+					return
 				}
-				size = width * height
-				buffer = make([]int, size+width+1)
-				msgRow = height - 2
-				metaRow = height - 1
-				heatSources = width / 9
+				flames = newFire(width, height, rng)
+				s.Sync()
 			}
-		default:
-		}
-
-		// Inject heat on bottom row to be scaled by arrow keys.
-		for i := 0; i < heatSources; i++ {
-			idx := rand.Intn(width) + width*(height-1)
-			if idx >= 0 && idx < len(buffer) {
-				buffer[idx] = heatPower
-			}
-		}
-		// Propagate and cool.
-		for i := 0; i < size; i++ {
-			b0 := buffer[i]
-			b1 := buffer[i+1]
-			b2 := buffer[i+width]
-			b3 := buffer[i+width+1]
-			v := (b0 + b1 + b2 + b3) / 4
-			buffer[i] = v
-			row := i / width
-			col := i % width
-			if row >= height || col >= width {
-				continue
-			}
-			// Reserve bottom two lines for git info if available.
-			if haveTicker && row >= height-2 {
-				continue
-			}
-			var style tcell.Style
-			switch {
-			case v > 15:
-				style = styles[4]
-			case v > 9:
-				style = styles[3]
-			case v > 4:
-				style = styles[2]
-			default:
-				style = styles[1]
-			}
-			chIdx := v
-			if chIdx > 9 {
-				chIdx = 9
-			}
-			if chIdx < 0 {
-				chIdx = 0
-			}
-			s.SetContent(col, row, chars[chIdx], nil, style)
-		}
-
-		// Draw git info as two aligned lines at bottom.
-		if haveTicker && height >= 2 && len(msgText) > 0 {
-			msgRunes := []rune(msgText)
-			metaRunes := []rune(metaText)
-			msgLen := len(msgRunes)
-			metaLen := len(metaRunes)
-			if msgLen > 0 && metaLen > 0 {
-				for x := 0; x < width; x++ {
-					mi := (tickerOffset + x) % msgLen
-					mj := (tickerOffset + x) % metaLen
-					mr := msgRunes[mi]
-					me := metaRunes[mj]
-					s.SetContent(x, msgRow, mr, nil, tcell.StyleDefault.Foreground(tcell.ColorWhite))
-					s.SetContent(x, metaRow, me, nil, tcell.StyleDefault.Foreground(tcell.ColorWhite))
-				}
-				if frame%4 == 0 {
-					tickerOffset = (tickerOffset + 1) % msgLen
+		case <-clock.C:
+			if !config.paused {
+				flames.step(config)
+				if haveTicker && config.ticker && flames.frame%4 == 0 {
+					tickerOffset = (tickerOffset + 1) % len(msgRunes)
 				}
 			}
 		}
-
-		s.Show()
-		time.Sleep(frameDelay)
-		frame++
+		render()
 	}
 }
