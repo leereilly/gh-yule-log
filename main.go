@@ -76,6 +76,13 @@ func buildGitTickerText(maxCommits int) (string, string, bool) {
 }
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "marketing-kit" {
+		if err := runMarketing(os.Args[2:], os.Stderr); err != nil && err != flag.ErrHelp {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(2)
+		}
+		return
+	}
 	config, err := parseSettings(os.Args[1:], os.Stderr)
 	if err != nil {
 		if err == flag.ErrHelp {

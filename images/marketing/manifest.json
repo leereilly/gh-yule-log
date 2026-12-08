@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "width": 3840,
+  "height": 2160,
+  "frames": 96,
+  "fps": 24,
+  "seed": 42,
+  "assets": [
+    {
+      "id": "theme-fireplace",
+      "category": "Themes",
+      "title": "fireplace",
+      "args": [
+        "--theme",
+        "fireplace"
+      ],
+      "file": "theme-fireplace.svg",
+      "sha256": "6f0fc163a8c254ce968dddb3b37a4d5d2180c3d2edaea2ee6ff714e4915bcc40"
+    },
+    {
+      "id": "theme-campfire",
+      "category": "Themes",
+      "title": "campfire",
+      "args": [
+        "--theme",
+        "campfire"
+      ],
+      "file": "theme-campfire.svg",
+      "sha256": "231736fc990f28c55f90ac42259901c75e496c6e8c6de162aaea45b99a97ff9c"
+    },
+    {
+      "id": "theme-bonfire",
+      "category": "Themes",
+      "title": "bonfire",
+      "args": [
+        "--theme",
+        "bonfire"
+      ],
+      "file": "theme-bonfire.svg",
+      "sha256": "3b24014d843768d86d4a48419bc52666f6742a698a1228b8754e796ad6a605b6"
+    },
+    {
+      "id": "theme-windy",
+      "category": "Themes",
+      "title": "windy",
+      "args": [
+        "--theme",
+        "windy"
+      ],
+      "file": "theme-windy.svg",
+      "sha256": "ad95e6795cecf9e8e43231de42907f00295a07f1228f838b424d13fd7e864dae"
+    },
+    {
+      "id": "theme-aurora",
+      "category": "Themes",
+      "title": "aurora",
+      "args": [
+        "--theme",
+        "aurora"
+      ],
+      "file": "theme-aurora.svg",
+      "sha256": "bcb38d3b4aba47f1297632331aedbb1cb40cb0e1ebed2a87436458468aa0145a"
+    },
+    {
+      "id": "theme-neon",
+      "category": "Themes",
+      "title": "neon",
+      "args": [
+        "--theme",
+        "neon"
+      ],
+      "file": "theme-neon.svg",
+      "sha256": "d00f24922de0c2a7d4c8f4767b7329c8e3fe0529d1f6d15a4b8ed590ae6f6790"
+    },
+    {
+      "id": "theme-frost",
+      "category": "Themes",
+      "title": "frost",
+      "args": [
+        "--theme",
+        "frost"
+      ],
+      "file": "theme-frost.svg",
+      "sha256": "b4929eb27abeab633e08b1c2d2900de3e9c5353e53e49e8c3b913133dae77702"
+    },
+    {
+      "id": "theme-retro",
+      "category": "Themes",
+      "title": "retro",
+      "args": [
+        "--theme",
+        "retro"
+      ],
+      "file": "theme-retro.svg",
+      "sha256": "838cf0f65e930e673977bdb9e1542aba08b348b24098e61a151033d059fb9210"
+    },
+    {
+      "id": "theme-contribs",
+      "category": "Themes",
+      "title": "contribs",
+      "args": [
+        "--theme",
+        "contribs"
+      ],
+      "file": "theme-contribs.svg",
+      "sha256": "d541a7f395b53bfe817132ebed15c0aa3542e2a3393121b7cade1145f12a605a"
+    },
+    {
+      "id": "mode-classic",
+      "category": "Motion modes",
+      "title": "classic",
+      "args": [
+        "--mode",
+        "classic"
+      ],
+      "file": "mode-classic.svg",
+      "sha256": "51ef3aa5195a12de66063f472e8e4db773edccb4111887057ac250bd1b98928a"
+    },
+    {
+      "id": "mode-bonfire",
+      "category": "Motion modes",
+      "title": "bonfire",
+      "args": [
+        "--mode",
+        "bonfire"
+      ],
+      "file": "mode-bonfire.svg",
+      "sha256": "abcb138f2e2ed979ef84f099a5641481124887e26c17afbe6286e96cb45fb8ee"
+    },
+    {
+      "id": "mode-embers",
+      "category": "Motion modes",
+      "title": "embers",
+      "args": [
+        "--mode",
+        "embers"
+      ],
+      "file": "mode-embers.svg",
+      "sha256": "690872ef1267b4a9ff854d950e5b2f82724670fa03839937a2d4eb54f8ecfb89"
+    },
+    {
+      "id": "mode-aurora",
+      "category": "Motion modes",
+      "title": "aurora",
+      "args": [
+        "--mode",
+        "aurora"
+      ],
+      "file": "mode-aurora.svg",
+      "sha256": "c41ffdaae3c24534c7e1ec7978e862c7ffdeed022bfa846a12b0e6e87f9c40f3"
+    },
+    {
+      "id": "mode-vortex",
+      "category": "Motion modes",
+      "title": "vortex",
+      "args": [
+        "--mode",
+        "vortex"
+      ],
+      "file": "mode-vortex.svg",
+      "sha256": "74a394652632438482b7c843730065d663280633d2bf3b9e4e84dc1723115577"
+    },
+    {
+      "id": "palette-fire",
+      "category": "Color palettes",
+      "title": "fire",
+      "args": [
+        "--palette",
+        "fire"
+      ],
+      "file": "palette-fire.svg",
+      "sha256": "a0ce00691e1317bffcf84cfaceca5556c405861425936ebc8f6bd3ad4048a40f"
+    },
+    {
+      "id": "palette-github",
+      "category": "Color palettes",
+      "title": "github",
+      "args": [
+        "--palette",
+        "github"
+      ],
+      "file": "palette-github.svg",
+      "sha256": "9535e8bc8af49bd98bbb4ae2213219bce1ab56356c6daab6f6c4a8560633ed83"
+    },
+    {
+      "id": "palette-aurora",
+      "category": "Color palettes",
+      "title": "aurora",
+      "args": [
+        "--palette",
+        "aurora"
+      ],
+      "file": "palette-aurora.svg",
+      "sha256": "72ad347e8b2f3232f007f7dca7d5f659ac80fcc22c668920f2a37f37279487ae"
+    },
+    {
+      "id": "palette-neon",
+      "category": "Color palettes",
+      "title": "neon",
+      "args": [
+        "--palette",
+        "neon"
+      ],
+      "file": "palette-neon.svg",
+      "sha256": "d0a8f4509d177b38269f3388e5277b6687242fb4e002e629cfed975749eb32c1"
+    },
+    {
+      "id": "palette-ice",
+      "category": "Color palettes",
+      "title": "ice",
+      "args": [
+        "--palette",
+        "ice"
+      ],
+      "file": "palette-ice.svg",
+      "sha256": "57027795002de02df0b07e72a4ff0034d984db7d7d5ce1c7c31f431e816233a1"
+    },
+    {
+      "id": "palette-amber",
+      "category": "Color palettes",
+      "title": "amber",
+      "args": [
+        "--palette",
+        "amber"
+      ],
+      "file": "palette-amber.svg",
+      "sha256": "53a1d1da3452be3b62dad8ead9b3fc58361cdd074609cf574e8fcfab6c59913a"
+    },
+    {
+      "id": "glyphs-ascii",
+      "category": "Glyph sets",
+      "title": "ascii",
+      "args": [
+        "--glyphs",
+        "ascii"
+      ],
+      "file": "glyphs-ascii.svg",
+      "sha256": "46912dab08d82b4e5802a517614554453f139298c9dec86b137f2699b8193622"
+    },
+    {
+      "id": "glyphs-blocks",
+      "category": "Glyph sets",
+      "title": "blocks",
+      "args": [
+        "--glyphs",
+        "blocks"
+      ],
+      "file": "glyphs-blocks.svg",
+      "sha256": "e973aff233ca08d8e06f831905ffd48913ca21e348a47f4726448152ff01176d"
+    },
+    {
+      "id": "glyphs-sparks",
+      "category": "Glyph sets",
+      "title": "sparks",
+      "args": [
+        "--glyphs",
+        "sparks"
+      ],
+      "file": "glyphs-sparks.svg",
+      "sha256": "933a530760a04054b6fd224cdad99b7e0629da28e3ee5f6b992cde7decb09508"
+    },
+    {
+      "id": "control-heat-low",
+      "category": "Controls",
+      "title": "Low heat",
+      "args": [
+        "--heat",
+        "25"
+      ],
+      "file": "control-heat-low.svg",
+      "sha256": "22666a6f6ee2816344ecbfdca2d823e3befa5e123f90aacd02f7cef6ddca0bc0"
+    },
+    {
+      "id": "control-heat-high",
+      "category": "Controls",
+      "title": "High heat",
+      "args": [
+        "--heat",
+        "85"
+      ],
+      "file": "control-heat-high.svg",
+      "sha256": "b6a8855d70d20b1049ca359d15ca8685bdaee93e57283b8415e05150d58821f6"
+    },
+    {
+      "id": "control-wind-left",
+      "category": "Controls",
+      "title": "Wind / left",
+      "args": [
+        "--wind",
+        "-3"
+      ],
+      "file": "control-wind-left.svg",
+      "sha256": "4e825dcd9f3accb1f3b6702b2fe04bf71310818e9ec43865d7def55745eb26e3"
+    },
+    {
+      "id": "control-wind-right",
+      "category": "Controls",
+      "title": "Wind / right",
+      "args": [
+        "--wind",
+        "3"
+      ],
+      "file": "control-wind-right.svg",
+      "sha256": "b594a5038dc2629bfdbb03bf3df0a6dcc443faeb28f5e11fcc1ac5e91a993e1f"
+    },
+    {
+      "id": "control-speed-slow",
+      "category": "Controls",
+      "title": "Slow burn",
+      "args": [
+        "--fps",
+        "10"
+      ],
+      "file": "control-speed-slow.svg",
+      "sha256": "51ce0f827e699037a27f1a14b9135c346a6865e3ea6495cb12cb99af84d8c550"
+    },
+    {
+      "id": "control-speed-fast",
+      "category": "Controls",
+      "title": "Fast flames",
+      "args": [
+        "--fps",
+        "60"
+      ],
+      "file": "control-speed-fast.svg",
+      "sha256": "b3fd969999ee5e8d92b025711bbb44f1d0e76e2e4bd7d38893ed91b2583750fe"
+    },
+    {
+      "id": "control-paused",
+      "category": "Controls",
+      "title": "Take a breather",
+      "args": null,
+      "keys": "Space",
+      "file": "control-paused.svg",
+      "sha256": "dcaba5287f3c8c1b393281e6cb0f7b1aacabc0de9c2a40932a98aae359f7536b"
+    },
+    {
+      "id": "control-ticker",
+      "category": "Controls",
+      "title": "Git logs, toasted",
+      "args": null,
+      "keys": "i",
+      "file": "control-ticker.svg",
+      "sha256": "ee84476a3d455b04d1a78da33a326781be6091785bbac8320b33b8cf7cef5591"
+    },
+    {
+      "id": "control-status",
+      "category": "Controls",
+      "title": "Live settings",
+      "args": null,
+      "keys": "u",
+      "file": "control-status.svg",
+      "sha256": "9fee3feff9b01ef30e235523810c4ce7d9a552e5665e799c45aa7de8c286cb3e"
+    },
+    {
+      "id": "control-help",
+      "category": "Controls",
+      "title": "At your fingertips",
+      "args": null,
+      "keys": "?",
+      "file": "control-help.svg",
+      "sha256": "b0d0f0bc485edb38ccb5d407b3a956b62121f7704e3a8d39dcb47b249893a643"
+    },
+    {
+      "id": "control-clean",
+      "category": "Controls",
+      "title": "Just the fire",
+      "args": [
+        "--no-ticker"
+      ],
+      "keys": "u",
+      "file": "control-clean.svg",
+      "sha256": "c2ba235b5477dd52e0b13311d9244cb30d4ed96e2b063d30fdfdaac799a3f982"
+    }
+  ],
+  "hero": {
+    "file": "hero.svg",
+    "sha256": "f339eeddc71b1b1d5b08836f3531e5414897ab50972813a770cc00301e22155f",
+    "themes": [
+      "fireplace",
+      "aurora",
+      "neon",
+      "retro"
+    ],
+    "frames": 384
+  }
+}
