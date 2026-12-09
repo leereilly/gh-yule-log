@@ -133,6 +133,8 @@ func main() {
 
 	clock := time.NewTicker(config.delay())
 	defer clock.Stop()
+	hudTimer := time.NewTimer(5 * time.Second)
+	defer hudTimer.Stop()
 	render := func() {
 		flames.draw(s, config)
 		if haveTicker && config.ticker && height >= 2 {
@@ -150,6 +152,8 @@ func main() {
 
 	for {
 		select {
+		case <-hudTimer.C:
+			config.hideHUD = true
 		case ev := <-events:
 			switch ev := ev.(type) {
 			case *tcell.EventKey:
