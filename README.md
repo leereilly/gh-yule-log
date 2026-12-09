@@ -1,5 +1,12 @@
 # GitHub Yule Log
 
+[![Built with GitHub Copilot CLI](https://img.shields.io/badge/Built%20with-GitHub%20Copilot%20CLI-24292f?logo=githubcopilot&logoColor=white)](https://github.com/features/copilot/cli)
+[![Built with ChatGPT](https://img.shields.io/badge/Built%20with-ChatGPT-087f5b)](https://chatgpt.com/)
+[![Built with Go](https://img.shields.io/badge/Built%20with-Go-007d9c?logo=go&logoColor=white)](https://go.dev/)
+[![Open Source: MIT](https://img.shields.io/badge/Open%20Source-MIT-216e39)](LICENSE.md)
+![No Elves Were Harmed](https://img.shields.io/badge/No%20Elves%20Were%20Harmed-176b3a)
+![Merry Christmas](https://img.shields.io/badge/Merry%20Christmas-b22222)
+
 <!-- marketing-hero:start -->
 
 ![Terminal flames cycling through fireplace, aurora, neon, retro above a scrolling North Pole commit log](images/marketing/hero.svg)
